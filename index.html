@@ -13,6 +13,8 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://serbaniulian-cmd.github.io/hub/hub-auth.js"></script>
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -934,7 +936,8 @@ html body details>div[class*="px-3"]{padding-left:.85rem;padding-right:.85rem}
                     persistentaPornita = true;
                     db.enablePersistence({ synchronizeTabs: true }).catch(e => console.warn("Mod offline indisponibil:", e.code));
                 }
-                docRef = db.collection("facturi2027").doc(cod);
+                if (window.HubAuth && firebase.auth && !window.__authOk) { HubAuth.gate(firebase.auth(), () => { window.__authOk = true; pornesteSincronizarea(cod); }, "Facturi"); return; }
+            docRef = db.collection("facturi2027").doc(cod);
                 primaSincronizare = true;
                 seteazaStatus("conectare");
 
